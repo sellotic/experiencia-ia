@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia en IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-info h2 {
+            font-size: 1.8rem;
+            color: #e0e0e0;
+        }
+
+        .profile-info p {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .nav-button {
+            padding: 12px 20px;
+            background-color: #e0e0e0;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #555;
+        }
+
+        .nav-button:hover {
+            background-color: #d0d0d0;
+        }
+
+        .nav-button.active {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #4a4a4a;
+            border-bottom: 2px solid #6a11cb;
+            padding-bottom: 10px;
+        }
+
+        .experience-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            transition: transform 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2575fc;
+            margin-bottom: 8px;
+        }
+
+        .experience-date {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .experience-desc {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .experience-location {
+            font-size: 0.9rem;
+            color: #555;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            width: 200px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #6a11cb;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .skill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .skill-tag {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .publication-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .publication-item {
+            display: flex;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .publication-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        .publication-year {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 20px;
+            min-width: 100px;
+        }
+        .publication-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+        .publication-title {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .publication-link {
+            display: inline-flex;
+            align-items: center;
+            color: #2575fc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .publication-link:hover {
+            color: #6a11cb;
+            text-decoration: underline;
+        }
+        .arrow-icon {
+            margin-left: 5px;
+            font-style: normal;
+            transition: transform 0.3s;
+        }
+        .publication-link:hover .arrow-icon {
+            transform: translateX(5px);
+        }
+
+        .video-container iframe {
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+        }
+        @media (max-width: 768px) {
+            .video-container iframe {
+                width: 100%;
+                height: 250px;
+            }
+
+            .publication-item {
+                flex-direction: column;
+            }
+            .publication-year {
+                width: 100%;
+                padding: 10px;
+            }
+
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat-item {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Experiencia en IA</h1>
+            <div class="profile-info">
+                <h2>Roxana Rebolledo Font de la Vall</h2>
+                <p>Doctora (c) en Tecnología Educativa</p>
+            </div>
+        </header>
+
+        <div class="nav-container">
+            <button class="nav-button active" onclick="showSection('resumen')">Resumen</button>
+            <button class="nav-button" onclick="showSection('publicaciones')">Publicaciones</button>
+            <button class="nav-button" onclick="showSection('docencia')">Docencia y Talleres</button>
+            <button class="nav-button" onclick="showSection('ponencias')">Ponencias</button>
+            <button class="nav-button" onclick="showSection('proyectos')">Proyectos</button>
+        </div>
+
+        <div id="resumen" class="content-section active">
+            <h3>Trayectoria</h3>
+            <div class="video-container" style="text-align: center; margin-bottom: 30px;">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/b6HHYKbMCmg?si=qtSAdPWlRF29hO17" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); max-width: 100%; height: auto;"></iframe>
+            </div>
+            
+            <h3>Resumen de Experiencia en IA</h3>
+            <div class="experience-item">
+                <p class="experience-desc">
+                    Especialista en la integración de Inteligencia Artificial en entornos educativos, con enfoque en la enseñanza-aprendizaje del inglés como lengua extranjera. Mi trabajo abarca desde el diseño de itinerarios personalizados y adaptativos para el autoaprendizaje de idiomas hasta la implementación de herramientas de IA generativa en entornos académicos y profesionales.
+                </p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Ponencias sobre IA</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Años de Experiencia en TIC</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Carreras Impactadas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Talleres Impartidos</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Áreas de Especialización</h3>
+            <div class="skill-container">
+                <span class="skill-tag">IA Generativa</span>
+                <span class="skill-tag">Aprendizaje Adaptativo</span>
+                <span class="skill-tag">Enseñanza de Idiomas</span>
+                <span class="skill-tag">Tecnología Educativa</span>
+                <span class="skill-tag">Diseño de Itinerarios Personalizados</span>
+                <span class="skill-tag">IA en Docencia Universitaria</span>
+                <span class="skill-tag">IA para Investigación</span>
+                <span class="skill-tag">Competencia digital</span>
+            </div>
+        </div>
+
+        <div id="docencia" class="content-section">
+            <h3>Docencia y Talleres sobre IA</h3>
+            <div class="experience-item">
+                <div class="experience-title">Estrategias para fomentar el aprendizaje activo en Moodle con apoyo de IA</div>
+                <div class="experience-date">Agosto 2025</div>
+                <div class="experience-location">INACAP, Sede Santiago Sur</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Jornada de Capacitación Herramientas Digitales para la Formación de Docentes de Inglés</div>
+                <div class="experience-date">17 y 19 de junio de 2025</div>
+                <div class="experience-desc">
+                    Realizada en modalidad online.
+                </div>
+                <div class="experience-location">Universidad Central</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Revoluciona tu trabajo con IA</div>
+                <div class="experience-date">Mayo - Junio 2025</div>
+                <div class="experience-desc">
+                    Curso dictado en streaming para licitación del Ministerio de Transportes de España, en convenio con grupo Mainjobs.
+                </div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Coordinación de Asignaturas Sello TIC</div>
+                <div class="experience-date">2023 - Presente</div>
+                <div class="experience-desc">
+                    Coordinación de las asignaturas "Empleo de TIC en la Vida Académica" y "Empleo de TIC en la Vida Profesional", incorporando tecnologías emergentes con especial énfasis en la integración de herramientas de inteligencia artificial.
+                </div>
+                <div class="experience-location">Universidad de Playa Ancha, Facultad de Ciencias Naturales y Exactas</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Uso de IAs Generativas en la Docencia Universitaria</div>
+                <div class="experience-date">Agosto 2024</div>
+                <div class="experience-desc">
+                    Taller práctico sobre implementación de inteligencia artificial generativa en contextos de educación superior.
+                </div>
+                <div class="experience-location">Primer Taller de Inteligencia Artificial, Universidad de Playa Ancha</div>
+            </div>
+             <div class="experience-item">
+                <div class="experience-title">Uso de herramientas de inteligencia artificial para el proceso formativo</div>
+                <div class="experience-date">Agosto 2024</div>
+                <div class="experience-desc">
+                    Curso que combinó contenidos teóricos y prácticos sobre inteligencia artificial, abordando conceptos fundamentales y compartiendo conocimientos y experiencias significativas en el ámbito educativo.
+                </div>
+                <div class="experience-location">INACAP sede Puente Alto</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Herramientas IA como apoyo al proceso de investigación y publicación científica</div>
+                <div class="experience-date">Octubre 2024</div>
+                <div class="experience-desc">
+                    Webinar sobre aplicaciones de IA en el ámbito académico e investigativo.
+                </div>
+                <div class="experience-location">Universidad de Tarapacá, Sistema de Bibliotecas</div>
+            </div>
+        </div>
+
+        <div id="ponencias" class="content-section">
+            <h3>Ponencias y Presentaciones sobre IA</h3>
+            <div class="experience-item">
+                <div class="experience-title">Herramientas IA multimodales para la investigación educativa</div>
+                <div class="experience-date">27 y 28 de agosto de 2025</div>
+                <div class="experience-location">“III Congreso Internacional de Investigación Educativa (CIIE 2025)”, realizado en modo virtual desde Santiago, Chile.</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">“GPT PERSONALIZADO PARA EL DESARROLLO DE LA ESCRITURA EN INGLÉS COMO LENGUA EXTRANJERA”</div>
+                <div class="experience-date">25 de junio de 2025</div>
+                <div class="experience-location">FÓRUM INTERNACIONAL DE EDUCACIÓN Y TECNOLOGÍA (FIET 2025), Vic. Organizado por el Grupo de Investigación en Construcción del Conocimiento (GRECC) de la Facultad de Educación, Traducción, Deportes y Psicología de la Universidad de Vic - Universidad Central de Catalunya.</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">“Repurposing multimodal AI tools for EFL essay writing”</div>
+                <div class="experience-date">27th to 30th May 2025</div>
+                <div class="experience-location">8th WFATE biannual Conference 2025 and ATEE Spring Conference held at the Rovira i Virgili University in Tarragona, Spain.</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Aprendizaje adaptativo del inglés como lengua extranjera con herramientas de inteligencia artificial.</div>
+                <div class="experience-date">14 de febrero, 2025</div>
+                <div class="experience-location">XII Seminario Interuniversitario de Investigación en Tecnología Educativa, Universidad de Lleida.</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">“ESTRATEGIA DIDÁCTICA MULTIMODAL PARA DESARROLLAR LA ESCRITURA DE ENSAYOS EN INGLÉS CON HERRAMIENTAS DE INTELIGENCIA ARTIFICIAL.”</div>
+                <div class="experience-date">20, 21 y 22 de noviembre de 2024</div>
+                <div class="experience-location">XXVII Congreso Internacional sobre Tecnología Educativa – EDUTEC ́24, Universidad de Sevilla.</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Multimodal AI tools for EFL Teaching and Learning</div>
+                <div class="experience-date">Noviembre 2024</div>
+                <div class="experience-location"><a href="https://youtu.be/mA2tEeqOg8Y?si=1D4M2TcDug6P6hjW" target="_blank" rel="noopener noreferrer">LatinCall</a></div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Herramientas y sistemas basados en inteligencia artificial para la personalización del aprendizaje de idiomas extranjeros</div>
+                <div class="experience-date">Agosto 2024</div>
+                <div class="experience-location">II Congreso Nacional de Educación, Cultura y Sociedad, Universidad de Playa Ancha</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Inteligencia artificial y su impacto en la publicación científica. Realidades y desafíos</div>
+                <div class="experience-date">Agosto 2024</div>
+                <div class="experience-location">II Encuentro de Red Chilena de Revistas Científicas de Acceso Abierto, Valparaíso</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Diseño de rutas para el aprendizaje adaptativo de idiomas con inteligencia artificial generativa conversacional</div>
+                <div class="experience-date">Marzo 2024</div>
+                <div class="experience-location">Fórum Internacional de Educación y Tecnología (FIET), Tarragona</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Herramientas de inteligencia artificial para el aprendizaje del inglés como lengua extranjera</div>
+                <div class="experience-date">Junio 2023</div>
+                <div class="experience-location">IX Fòrum Internacional d'Educació i Tecnologia (FIET), Andorra</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Diseño de itinerarios personalizados y adaptativos para el autoaprendizaje de idiomas</div>
+                <div class="experience-date">Noviembre 2022</div>
+                <div class="experience-desc">Desarrollo de sistemas adaptativos usando tecnologías emergentes para facilitar la personalización en el aprendizaje autónomo de idiomas.</div>
+                <div class="experience-location">XXV Congreso Internacional EDUTEC 2022, Universitat de les Illes Balears</div>
+            </div>
+        </div>
+
+        <div id="proyectos" class="content-section">
+            <h3>Proyectos relacionados con IA</h3>
+            <div class="experience-item">
+                <div class="experience-title">Actualización de asignaturas Sello TIC con integración de IA</div>
+                <div class="experience-date">2023 - Presente</div>
+                <div class="experience-desc">
+                    Proceso continuo de actualización de las asignaturas "Empleo de TIC en la Vida Académica" y "Empleo de TIC en la Vida Profesional", incorporando tecnologías emergentes con especial énfasis en herramientas de inteligencia artificial.
+                </div>
+                <div class="experience-location">Universidad de Playa Ancha</div>
+            </div>
+             <div class="experience-item">
+                <div class="experience-title">La robótica como apoyo a la enseñanza de la Física</div>
+                <div class="experience-date">2024</div>
+                <div class="experience-desc">
+                    Proyecto colaborativo para evaluar el impacto de la integración de la robótica como herramienta didáctica, identificando el desarrollo de competencias, actitudes hacia el aprendizaje científico y el logro de conocimientos significativos.
+                </div>
+                <div class="experience-location">Fondo Social CreaLab 2024, Universidad de Playa Ancha</div>
+            </div>
+        </div>
+        
+        <div id="publicaciones" class="content-section">
+            <h3>Publicaciones sobre IA y Educación</h3>
+            
+            <div class="publication-container">
+                <div class="publication-item">
+                    <div class="publication-year">2025</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">Retroalimentación inteligente para ensayos en inglés como lengua extranjera</h4>
+                        <a href="https://revistes.urv.cat/index.php/rile/article/view/4174" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2025</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">GPT PERSONALIZADO PARA EL DESARROLLO DE LA ESCRITURA EN INGLÉS COMO LENGUA EXTRANJERA</h4>
+                        <a href="https://www.researchgate.net/publication/393946439_GPT_PERSONALIZADO_PARA_EL_DESARROLLO_DE_LA_ESCRITURA_EN_INGLES_COMO_LENGUA_EXTRANJERA" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2025</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">La IA en Educación: ¿Andamio o Muleta?</h4>
+                        <a href="https://www.researchgate.net/publication/392325440_La_IA_en_Educacion_Andamio_o_Muleta" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                 <div class="publication-item">
+                    <div class="publication-year">2025</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">Aprendizaje adaptativo del inglés como lengua extranjera con herramientas de inteligencia artificial: una revisión sistemática de la literatura</h4>
+                        <a href="https://revistaseug.ugr.es/index.php/profesorado/article/view/30828" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2025</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">IA i aprenentatge híbrid: com personalitza l'IA en models mixtos d'ensenyament presencial i virtual?</h4>
+                        <a href="https://ciberespiral.org/ia-i-aprenentatge-hibrid-com-personalitza-lia-en-models-mixtos-densenyament-presencial-i-virtual/" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2024</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">Estrategia didáctica multimodal para desarrollar la escritura de ensayos en inglés con herramientas de IA</h4>
+                        <a href="https://www.researchgate.net/publication/390524577_Estrategia_didactica_multimodal_para_desarrollar_la_escritura_de_ensayos_en_ingles_con_herramientas_de_IA" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2024</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">Foreign Language Teacher's Attitudes Towards a Pre-designed Language Learning System</h4>
+                        <a href="https://revistes-ub-edu.sabidi.urv.cat/index.php/der/article/view/44926" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2024</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">Diseño de rutas para el aprendizaje adaptativo de idiomas con inteligencia artificial generativa conversacional</h4>
+                        <a href="https://www.dykinson.com/libros/ebooks/diseno-de-rutas-para-el-aprendizaje-adaptativo-de-idiomas-con-inteligencia-artificial-generativa-conversacional/20758/" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2024</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">Herramientas de IA generativa: uso y apropiación para la formación docente</h4>
+                        <a href="https://www.dykinson.com/libros/ebooks/herramientas-de-ia-generativa-uso-y-apropiacion-para-la-formacion-docente/20744/" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2023</div>
+                    <div class="publication-content">
+                        <h4 class="publication-title">Exploring the Benefits and Challenges of AI-Language Learning Tools</h4>
+                        <a href="http://valleyinternational.net/index.php/theijsshi/article/view/3771" class="publication-link" target="_blank">Ver publicación <i class="arrow-icon">→</i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update active button
+            const buttons = document.querySelectorAll('.nav-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+                if (button.getAttribute('onclick').includes(`'${sectionId}'`)) {
+                    button.classList.add('active');
+                }
+            });
+
+            // Animate stats if showing resume section
+            if (sectionId === 'resumen') {
+                animateStats();
+            }
+        }
+
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(statNumber => {
+                const targetValue = parseInt(statNumber.textContent);
+                let currentValue = 0;
+                const increment = Math.ceil(targetValue / 20);
+
+                const timer = setInterval(() => {
+                    currentValue += increment;
+                    if (currentValue > targetValue) {
+                        currentValue = targetValue;
+                        clearInterval(timer);
+                    }
+                    statNumber.textContent = currentValue + (statNumber.textContent.includes('+') ? '+' : '');
+                }, 80);
+            });
+        }
+
+        // Run animation on page load
+        document.addEventListener('DOMContentLoaded', animateStats);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
